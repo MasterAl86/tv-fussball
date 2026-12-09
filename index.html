@@ -64,6 +64,8 @@ function buildTabs() {
     var d = document.createElement("div");
     d.className = "tab" + (i === current ? " active" : "");
     d.textContent = l.name;
+    d.style.cursor = "pointer";
+    d.onclick = (function (n) { return function () { show(n); }; })(i);
     tabsEl.appendChild(d);
   });
 }
