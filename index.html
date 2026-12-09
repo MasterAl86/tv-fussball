@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Fußball Regional</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0f1720; color: #f2f5f8;
+    font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+  header { height: 110px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px; border-bottom: 2px solid #22303f; }
+  h1 { margin: 0; font-size: 40px; font-weight: 600; }
+  #clock { font-size: 40px; color: #9fb3c8; }
+  nav { display: flex; gap: 20px; padding: 20px 60px; }
+  .tab { font-size: 34px; padding: 14px 34px; border-radius: 14px; background: #1b2735;
+    color: #9fb3c8; border: 3px solid transparent; }
+  .tab.active { background: #2a8f4c; color: #fff; border-color: #6fe39a; }
+  main { height: calc(100% - 110px - 100px - 50px); margin: 0 60px; background: #fff;
+    border-radius: 16px; overflow: hidden; position: relative; }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  .hint { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #1b2735; font-size: 34px;
+    text-align: center; padding: 60px; line-height: 1.5; }
+  footer { height: 50px; text-align: center; color: #6f859b; font-size: 24px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ Fußball Regional</h1>
+  <div id="clock"></div>
+</header>
+<nav id="tabs"></nav>
+<main id="stage"></main>
+<footer>◀ ▶ Liga wechseln · Daten: fussball.de</footer>
+
+<script>
+/* ============================================================
+   KONFIGURATION – hier pro Liga den Widget-Code von fussball.de
+   zwischen die Anführungszeichen (Backticks) einfügen.
+   Den Code erzeugst du auf fussball.de unter "Widgets" (Fan-Login).
+   Leer lassen = es erscheint ein Hinweis.
+   ============================================================ */
+var LEAGUES = [
+  { name: "Kreisklasse 9",  snippet: `` },
+  { name: "A-Klasse 17",    snippet: `` },
+  { name: "Kreisliga 2",    snippet: `` }
+];
+var REFRESH_MINUTES = 30;
+/* ============================================================ */
+
+var current = 0;
+var tabsEl = document.getElementById("tabs");
+var stage = document.getElementById("stage");
+
+function buildTabs() {
+  tabsEl.innerHTML = "";
+  LEAGUES.forEach(function (l, i) {
+    var d = document.createElement("div");
+    d.className = "tab" + (i === current ? " active" : "");
+    d.textContent = l.name;
+    tabsEl.appendChild(d);
+  });
+}
+
+function show(i) {
+  current = (i + LEAGUES.length) % LEAGUES.length;
+  buildTabs();
+  stage.innerHTML = "";
+  var s = LEAGUES[current].snippet;
+  if (!s || !s.trim()) {
+    var h = document.createElement("div");
+    h.className = "hint";
+    h.innerHTML = "<b>" + LEAGUES[current].name + "</b>Noch kein Widget eingetragen.<br>" +
+      "Widget-Code von fussball.de in die Konfiguration am Anfang der Datei einfügen.";
+    stage.appendChild(h);
+    return;
+  }
+  var f = document.createElement("iframe");
+  f.setAttribute("scrolling", "yes");
+  f.srcdoc = "<!DOCTYPE html><html><head><meta charset='utf-8'>" +
+    "<style>body{margin:12px;font-family:Arial,sans-serif;font-size:26px}</style></head><body>" +
+    s + "</body></html>";
+  f.onload = function () { try { window.focus(); } catch (e) {} };
+  stage.appendChild(f);
+}
+
+document.addEventListener("keydown", function (e) {
+  var k = e.keyCode;
+  if (k === 39 || k === 33) { show(current + 1); e.preventDefault(); }       // rechts
+  else if (k === 37 || k === 34) { show(current - 1); e.preventDefault(); }  // links
+  else if (k >= 49 && k <= 51) { show(k - 49); }                             // Tasten 1-3
+});
+
+function tick() {
+  var d = new Date();
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  document.getElementById("clock").textContent =
+    d.toLocaleDateString("de-AT", { weekday: "short", day: "2-digit", month: "2-digit" }) +
+    "  " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+tick(); setInterval(tick, 30000);
+setInterval(function () { show(current); }, REFRESH_MINUTES * 60000);
+show(0);
+</script>
+</body>
+</html>
