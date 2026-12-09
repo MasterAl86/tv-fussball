@@ -41,13 +41,14 @@
 /* ============================================================
    KONFIGURATION
    dataId = die "data-id" aus dem fussball.de-Widget-Code
+   type   = der "data-type" aus demselben Code (competition oder table)
    (Reiter "Code anzeigen" im Widget, Desktop-Ansicht).
    Leer lassen = es erscheint ein Hinweis.
    ============================================================ */
 var LEAGUES = [
-  { name: "KK 9 Pfarrkirchen",   dataId: "" },
-  { name: "A-Klasse 17",         dataId: "e56fe636-7db0-47a3-8e11-a6d1becf9fa0" },
-  { name: "KL 2 Isar/Rott",      dataId: "" }
+  { name: "KK 9 Pfarrkirchen",   dataId: "98f893b7-22ea-4153-87c5-df9f3bd73878", type: "competition" },
+  { name: "A-Klasse 17",         dataId: "e56fe636-7db0-47a3-8e11-a6d1becf9fa0", type: "competition" },
+  { name: "KL 2 Isar/Rott",      dataId: "08bb7484-6235-4c10-a6ed-515b888c7ab5", type: "competition" }
 ];
 var ZOOM = 1.3;              // Vergrößerung der Widgets für den TV (1 = normal)
 var REFRESH_MINUTES = 30;    // Seite lädt sich selbst neu
@@ -78,7 +79,7 @@ function buildPanels() {
       var w = document.createElement("div");
       w.className = "fussballde_widget";
       w.setAttribute("data-id", l.dataId);
-      w.setAttribute("data-type", "competition");
+      w.setAttribute("data-type", l.type || "competition");
       w.style.width = "100%";
       if (ZOOM !== 1) w.style.zoom = ZOOM;
       p.appendChild(w);
