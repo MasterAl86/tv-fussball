@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>AL Sport</title>
+<link rel="icon" href="logo-192.png">
+<link rel="apple-touch-icon" href="logo-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  @font-face { font-family:"Anton"; src:url("anton.woff") format("woff"); font-display:swap; }
+  @font-face { font-family:"Roboto"; src:url("roboto.woff") format("woff"); font-weight:400 700; font-display:swap; }
+  :root { --ink:#000; --panel:#0b0d0f; --line:#1d242a; --text:#f3f6f9; --muted:#8a96a0; --ice:#8fb8d8; --cut:22px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { margin:0; background:var(--ink); color:var(--text); font:400 1rem/1.4 Roboto,system-ui,sans-serif;
+         -webkit-font-smoothing:antialiased; padding-bottom:env(safe-area-inset-bottom); }
+
+  /* Flutlicht */
+  .hero { position:relative; overflow:hidden; text-align:center; padding:28px 0 0; }
+  .beam { position:absolute; inset:0 0 auto 0; height:520px; pointer-events:none;
+          background:
+            radial-gradient(60% 90% at 50% 0%, rgba(143,184,216,.30), rgba(143,184,216,0) 70%),
+            conic-gradient(from 180deg at 50% -8%, transparent 164deg, rgba(220,236,250,.26) 172deg,
+                           rgba(220,236,250,.46) 180deg, rgba(220,236,250,.26) 188deg, transparent 196deg);
+          animation:on 1.1s steps(1,end) .1s both, settle 1.4s ease-out .1s both; }
+  @keyframes on { 0%{opacity:0} 12%{opacity:.9} 20%{opacity:.15} 34%{opacity:1} 100%{opacity:1} }
+  @keyframes settle { from{filter:brightness(1.7)} to{filter:brightness(1)} }
+  .hero img { position:relative; width:min(62vw,250px); height:auto; mix-blend-mode:screen; display:block; margin:0 auto; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:80px;
+                 background:linear-gradient(transparent,var(--ink)); }
+
+  /* Navigation */
+  nav { position:sticky; top:0; z-index:5; background:rgba(0,0,0,.82); backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  nav ul { display:flex; max-width:560px; margin:0 auto; padding:0; list-style:none; }
+  nav a { display:block; padding:16px 4px 14px; text-align:center; color:var(--muted); text-decoration:none;
+          font:700 .95rem/1 Roboto,sans-serif; border-bottom:3px solid transparent; }
+  nav li { flex:1; }
+  nav a[aria-current="true"] { color:var(--text); border-bottom-color:var(--ice); }
+
+  main { max-width:560px; margin:0 auto; padding:8px 16px 64px; }
+  section { padding-top:36px; }
+  h2 { display:flex; align-items:baseline; gap:12px; margin:0 0 4px; font:400 clamp(2.6rem,13vw,3.6rem)/1 Anton,Impact,sans-serif;
+       letter-spacing:.01em; }
+  .tag { font:700 .8rem/1 Roboto,sans-serif; color:#000; background:var(--ice); padding:5px 9px 4px;
+         clip-path:polygon(0 0,100% 0,100% 55%,calc(100% - 7px) 100%,0 100%); transform:translateY(-.5em); }
+  .grp { margin:22px 2px 10px; color:var(--muted); font-weight:700; font-size:.85rem; }
+
+  /* Listen: eine Fläche mit abgeschrägter Ecke statt vieler Einzelkarten */
+  .panel { background:var(--panel); border:1px solid var(--line);
+           clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%); }
+  .row { position:relative; display:flex; align-items:center; gap:14px; padding:15px 16px 15px 18px;
+         color:var(--text); text-decoration:none; border-top:1px solid var(--line); }
+  .row:first-child { border-top:0; }
+  .row::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--ice);
+                 transform:scaleY(0); transform-origin:center; transition:transform .15s; }
+  .row:active::before, .row:focus-visible::before { transform:scaleY(1); }
+  @media (hover:hover) { .row:hover::before { transform:scaleY(1); } .row:hover { background:#10151a; } }
+  .row:focus-visible { outline:2px solid var(--ice); outline-offset:-2px; }
+  .t { flex:1; min-width:0; }
+  .t b { display:block; font-weight:700; font-size:1.02rem; }
+  .t i { display:block; margin-top:3px; font-style:normal; color:var(--muted); font-size:.85rem; line-height:1.3; }
+  .news .t b { font-weight:500; font-size:.97rem; line-height:1.35; }
+  .go { flex:none; width:20px; height:20px; color:#5d6a74; }
+  .stand { margin:36px 0 0; color:#5d6a74; font-size:.8rem; }
+
+  @media (prefers-reduced-motion:reduce) { .beam { animation:none; } html { scroll-behavior:auto; } .row::before { transition:none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="beam"></div>
+  <img src="logo.png" alt="AL Sport">
+</header>
+<nav aria-label="Rubriken">
+  <ul>
+    <li><a href="#fussball">Fußball</a></li>
+    <li><a href="#wintersport">Wintersport</a></li>
+    <li><a href="#tennis">Tennis</a></li>
+    <li><a href="#tv">TV</a></li>
+  </ul>
+</nav>
+<main>
+  <section id="fussball">
+    <h2>Fußball</h2>
+    <p class="grp">Meine Ligen</p>
+    <div class="panel">
+      <a class="row" href="https://www.fupa.net/league/a-klasse-pfarrkirchen/season/2025-26"><span class="t"><b>A-Klasse Pfarrkirchen</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.fupa.net/league/kreisklasse-pfarrkirchen"><span class="t"><b>Kreisklasse Pfarrkirchen</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.fupa.net/league/kreisliga-isar-rott"><span class="t"><b>Kreisliga Isar/Rott</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.t-online.de/sport/ergebnisse-tabelle/fussball/regionalliga-bayern/tabelle/sdc_fs-327/tabelle-regionalliga-bayern.html"><span class="t"><b>Regionalliga Bayern Tabelle (t-online)</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://de.soccerway.com/deutschland/oberliga-bayern-sud"><span class="t"><b>Oberliga Bayern Süd (Soccerway)</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+    </div>
+    <p class="grp">Live-Apps</p>
+    <div class="panel">
+      <a class="row" href="https://www.flashscore.de"><span class="t"><b>Flashscore</b><i>Live-Ergebnisse und Push, einzeln pro Mannschaft einstellbar</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.sofascore.com"><span class="t"><b>Sofascore</b><i>Live-Ergebnisse und Push</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+    </div>
+  </section>
+  <section id="wintersport">
+    <h2>Wintersport</h2>
+    <p class="grp">Ergebnisse und Kalender</p>
+    <div class="panel">
+      <a class="row" href="https://news.google.com/search?q=Ski%20alpin%20Skispringen%20Biathlon&amp;hl=de&amp;gl=AT&amp;ceid=AT%3Ade"><span class="t"><b>Ski-News (Google News)</b><i>Ski alpin, Skispringen, Biathlon</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.fis-ski.com"><span class="t"><b>FIS</b><i>Ski alpin und Skispringen: Kalender und Ergebnisse</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.biathlonworld.com"><span class="t"><b>Biathlon World</b><i>Biathlon: Kalender und Ergebnisse</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+    </div>
+  </section>
+  <section id="tennis">
+    <h2>Tennis<span class="tag">Herren</span></h2>
+    <p class="grp">Ergebnisse und Rangliste</p>
+    <div class="panel">
+      <a class="row" href="https://news.google.com/search?q=Tennis%20ATP%20Herren&amp;hl=de&amp;gl=AT&amp;ceid=AT%3Ade"><span class="t"><b>Tennis-News Herren (Google News)</b><i>Aktuelle Meldungen zur ATP-Tour</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.atptour.com"><span class="t"><b>ATP Tour</b><i>Herren: Ergebnisse und Rangliste</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+    </div>
+  </section>
+  <section id="tv">
+    <h2>TV</h2>
+    <div class="panel">
+      <a class="row" href="https://www.tvmovie.de/tv/wintersport-heute"><span class="t"><b>Wintersport heute im TV</b><i>Ski alpin, Biathlon, Skispringen: Sender und Zeiten (ARD, ZDF, Eurosport)</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://sport.orf.at/"><span class="t"><b>Livesport im ORF</b><i>Abschnitt TV-Programm: ORF 1, ORF Sport +, ORF ON</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.tvmovie.de/tv/sport-heute"><span class="t"><b>Sport heute im TV und Stream</b><i>Alle Sender nach Uhrzeit, Fußball und Tennis dort suchen</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.sportschau.de/live-und-ergebnisse"><span class="t"><b>Sportschau Live und Ergebnisse</b><i>Heutige Spiele mit Anstoßzeiten</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+      <a class="row" href="https://www.tvmovie.de/tv/sport-im-tv"><span class="t"><b>Wer zeigt was 2026/27</b><i>Sender und Streams je Sportart</i></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+    </div>
+  </section>
+
+
+</main>
+<script>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('nav a'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function mark() {
+      var y = window.scrollY + 120, cur = 0;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+      links.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    }
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+  })();
+</script>
+</body>
+</html>
